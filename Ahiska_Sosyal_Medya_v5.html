@@ -653,10 +653,10 @@ input[type=file]::file-selector-button{background:var(--c-violet);color:#fff;fon
 .post-controls .line-button[aria-pressed=true] svg{color:var(--rose);fill:currentColor}
 .post-controls .line-button[aria-pressed=true]:hover{background:#ffffff0d}
 .post-controls .line-button:nth-child(n),.post-controls .line-button:nth-child(n) svg{color:var(--pc)}
-.post-controls .line-button:nth-child(1){--pc:#7cb6f2}.post-controls .line-button:nth-child(2){--pc:#93a9f4}.post-controls .line-button:nth-child(3){--pc:#aa9ff0}
+.post-controls .line-button:nth-child(1){--pc:oklch(76% .11 245)}.post-controls .line-button:nth-child(2){--pc:oklch(76% .11 268)}.post-controls .line-button:nth-child(3){--pc:oklch(76% .11 291)}
 .post-controls .line-button:nth-child(n):hover{background:transparent}
 @media (hover:hover){.post-controls .line-button:nth-child(n):hover{background:color-mix(in srgb,var(--pc) 12%,transparent)}}
-.post-controls .line-button:nth-child(n)[aria-pressed=true]{color:var(--rose)}
+.post-controls .line-button:nth-child(n)[aria-pressed=true]{--pc:oklch(74% .13 12);color:var(--pc)}
 .post-controls .line-button:nth-child(n)[aria-pressed=true] svg{color:var(--rose)}
 .post-counts button{font-weight:500;color:var(--muted)}
 .reaction-symbol{background:transparent;width:auto;height:auto;color:var(--rose)}
