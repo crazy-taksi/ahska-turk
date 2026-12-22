@@ -892,6 +892,16 @@ input[type=file]::file-selector-button{background:var(--c-violet);color:#fff;fon
 .face-stack .avatar+.avatar{margin-left:-8px}
 .detail-content .item-list h2{display:flex;align-items:center;gap:8px;font-size:1rem;margin:4px 0}
 .detail-content .item-list h2 svg{width:20px;height:20px;color:var(--sky)}
+/* V6.5: dar ekranda kişi satırı düğmeleri ismin altına, isimle aynı hizaya */
+@container app (max-width:480px){.map-person-actions{justify-content:flex-start;padding:2px 0 4px calc(3px + 58px + 11px);gap:6px}}
+/* V6.5 hizalama: sayfa başı düğmeleri, üye düğmeleri, kart düğmeleri, sohbet saati */
+.person-actions{flex-wrap:wrap}
+@container app (max-width:660px){.person-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:360px;margin-inline:auto}.person-actions>:last-child:nth-child(odd){grid-column:1/-1}.person-actions .btn{justify-content:center}}
+.tile-copy>.btn{justify-self:start}
+.chat-list-head:has(.head-btn){align-items:flex-start}
+.chat-list-head .head-btn{flex:none;min-height:38px;padding:0 14px;border-radius:999px;font-size:.86rem}
+.chat-list-head .head-btn svg{width:16px;height:16px}
+.chat-row-end{align-self:center;padding-top:0;grid-template-rows:auto 22px;align-content:start}
 </style>
 </head>
 <body>
@@ -1888,7 +1898,7 @@ function livePage() {
 function marketPage() {
   const filters = ['Tümü','Satılık','Kiralık','Ücretsiz'];
   const items = listingItems().filter(item => marketFilter === 'Tümü' || item.category === marketFilter);
-  return pageHead('Pazar','Topluluğun satış, kiralama ve ücretsiz eşya ilanları.',action('new-listing','İlan ver','plus','btn ok'))
+  return pageHead('Pazar','Topluluğun satış, kiralama ve ücretsiz eşya ilanları.',action('new-listing','İlan ver','plus','btn ok head-btn'))
     + `<div class="stack"><div class="chips" aria-label="İlan türü">${filters.map(label => chip(label,'market-filter',label,marketFilter === label)).join('')}</div>
     <div class="item-list">${items.map(item => `<article class="card inset">
       <div class="section-top"><span class="badge">${escapeText(item.category)}</span><strong style="color:var(--green)">${escapeText(item.price)}</strong></div>
@@ -1899,7 +1909,7 @@ function marketPage() {
 function businessesPage() {
   const cities = ['Tümü',...new Set(businessItems().map(item => item.city))];
   const items = businessItems().filter(item => businessCity === 'Tümü' || item.city === businessCity);
-  return pageHead('İşletmeler','Şehrinizdeki topluluk işletmelerini bulun.',action('new-business','İşletme ekle','plus','btn ok'))
+  return pageHead('İşletmeler','Şehrinizdeki topluluk işletmelerini bulun.',action('new-business','İşletme ekle','plus','btn ok head-btn'))
     + `<div class="stack"><div class="chips" aria-label="Şehre göre filtrele">${cities.map(label => chip(escapeText(label),'business-city',label,businessCity === label)).join('')}</div>
     <div class="grid">${items.map(item => `<article class="card">
       ${item.photo ? previewButton(item, 'business', item.title) : ''}
@@ -1952,7 +1962,7 @@ function messagesPage() {
   const chatPerson=person(activeChat), messages=state.chats[activeChat]||[];
   return `<div class="chats"${chatOpened?' data-chat-open':''}>
     <section class="chat-list" aria-label="Sohbetler">
-      <header class="chat-list-head"><div><h1>Mesajlar</h1><p>Hemşehrilerinizle haberleşin.</p></div>${iconButton('people','Yeni sohbet başlat','plus')}</header>
+      <header class="chat-list-head"><div><h1>Mesajlar</h1><p>Hemşehrilerinizle haberleşin.</p></div>${action('people','Yeni sohbet','plus','btn ok head-btn')}</header>
       <div class="chat-list-tools"><label class="chat-search">${icon('search')}<input type="search" id="chat-search" placeholder="Sohbetlerde ara" aria-label="Sohbetlerde ara" value="${escapeText(chatQuery)}"></label><div class="chat-filters" role="group" aria-label="Sohbetleri filtrele">${chip('Tümü','chat-filter','all',chatFilter==='all')}${chip('Okunmamış','chat-filter','unread',chatFilter==='unread')}</div></div>
       <div class="chat-rows" id="chat-rows">${chatRows()}</div>
       <div class="chat-demo-label">${icon('info')} Örnek sohbetler</div>
@@ -2237,7 +2247,7 @@ function openPerson(id) {
   if (!p) return;
   showScreen(p.name,`<div class="profile-head">${avatar(id)}<div class="identity"><strong>${escapeText(p.name)}</strong><small>${escapeText(p.place)}</small></div></div>
     ${p.village ? `<p>${icon('pin')} Aile köyü · ${escapeText(p.village)}</p>` : ''}
-    <div class="actions" style="flex-wrap:wrap">
+    <div class="actions person-actions">
       ${action('follow',state.following[id] ? 'Takip ediliyor' : 'Takip et',state.following[id] ? 'check' : 'plus',state.following[id] ? 'btn tonal' : 'btn ok',id,`aria-pressed="${!!state.following[id]}"`)}
       ${id!=='topluluk'?contactButton(id):''}
       ${action('chat','Mesaj yaz','message','btn primary',id)}
