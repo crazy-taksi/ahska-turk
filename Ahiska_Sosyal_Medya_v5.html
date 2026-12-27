@@ -2991,7 +2991,7 @@ addEventListener('beforeinstallprompt',event => { event.preventDefault(); instal
 addEventListener('appinstalled',() => $('#install')?.remove());
 const onIphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function showInstall(steps = onIphone) {
-  if (navigator.standalone || matchMedia('(display-mode:standalone)').matches || !matchMedia('(pointer:coarse)').matches) return;
+  if (navigator.standalone || matchMedia('(display-mode:standalone)').matches || !(onIphone || /Android/.test(navigator.userAgent) || matchMedia('(pointer:coarse)').matches)) return;
   try { if (sessionStorage.getItem('ahska-install')) return; } catch {}
   $('#install')?.remove();
   const how = onIphone ? ['Tarayıcıda Paylaş tuşuna basın. Görünmüyorsa önce üç noktaya basın.','Ana Ekrana Ekle’yi seçin.','Ekle’ye basın.']

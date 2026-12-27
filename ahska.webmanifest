@@ -1,8 +1,9 @@
 {
-  "name": "Ahska Sosyal Medya",
+  "name": "Ahska",
   "short_name": "Ahska",
   "lang": "tr",
-  "start_url": "Ahiska_Sosyal_Medya_v5.html",
+  "id": "./",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#000000",
